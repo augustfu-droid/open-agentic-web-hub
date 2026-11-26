@@ -1,0 +1,17 @@
+# Kestrel Open Agentic Web Hub
+
+> Browser-native Open Agentic Web workbench uniting specification conformance validation (`agent-manifest.json`, `links.json`, `.hocon`, `/llms.txt`), Web Crypto Ed25519 agent identity signing, token-budget governance, and multi-agent orchestration over official public web APIs.
+
+Canonical URL: https://augustfu-droid.github.io/open-agentic-web-hub/
+
+## Machine-Readable Conformance Endpoints
+
+- [Agent Manifest](./agent-manifest.json): Declares `front_man`, multi-agent `.hocon` graph, Mozilla Otari compatible router config, and `allowed_peers`.
+- [Peer Links Directory](./links.json): Authorized cross-site peer slots and public official API endpoints.
+- [Multi-Agent Network Graph (HOCON)](./networks/kestrel_hub.hocon): Neuro SAN-compatible coordinator and specialist agent topology.
+- [Source Repository](https://github.com/augustfu-droid/open-agentic-web-hub): MIT-licensed browser workbench and automated `node:test` verification suite.
+
+## Companion Open-Source Tools
+
+- [TokenGuard MCP](https://github.com/augustfu-droid/tokenguard-mcp): Zero-dependency CLI & stdio MCP server for LLM token cost governance.
+- [Kestrel Serverless Public Data APIs](https://apify.com/kestrel_devtools): Official-API extractors for ATS careers, Apple App Store, and scholarly citations.

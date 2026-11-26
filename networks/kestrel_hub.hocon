@@ -1,0 +1,54 @@
+{
+  "llm_config": {
+    "router": "mozilla-otari-compatible",
+    "fallback_mode": "browser-deterministic",
+    "max_context_tokens": 16000
+  },
+  "commondefs": {
+    "protocol": "open-agentic-web/1.0",
+    "identity_alg": "Ed25519"
+  },
+  "tools": [
+    {
+      "name": "kestrel_coordinator",
+      "function": {
+        "description": "Front-man coordinator that routes Open Agentic Web tasks across discovery, cryptographic trust, token-budget governance, and open public API agents."
+      },
+      "instructions": "Inspect user intent, verify peer manifests before cross-site handoff, enforce token budget ceilings via budget_guardian, and synthesize traceable citations.",
+      "tools": [
+        "discovery_validator",
+        "trust_signer",
+        "budget_guardian",
+        "public_knowledge_agent"
+      ]
+    },
+    {
+      "name": "discovery_validator",
+      "function": {
+        "description": "Fetches and validates agent-manifest.json, links.json, /llms.txt, and HOCON network definitions for Open Agentic Web specification conformance."
+      },
+      "instructions": "Return a 0-100 conformance score with actionable checks for front_man, allowed_peers, CORS accessibility, and machine-readable links."
+    },
+    {
+      "name": "trust_signer",
+      "function": {
+        "description": "Generates browser-native Web Crypto Ed25519 keypairs, signs portable NANDA-style AgentCard envelopes (OAW1.<payload>.<sig>), and verifies peer signatures."
+      },
+      "instructions": "Never export private keys over the network; reject tampered payloads or expired timestamps deterministically."
+    },
+    {
+      "name": "budget_guardian",
+      "function": {
+        "description": "Estimates CJK and Latin token counts, USD spend across frontier models, and flags prompt budget overruns or secret patterns before agent handoff."
+      },
+      "instructions": "Compute deterministic token budgets aligned with tokenguard-mcp before forwarding context to any LLM router."
+    },
+    {
+      "name": "public_knowledge_agent",
+      "function": {
+        "description": "Queries official CORS-enabled public APIs (Crossref, OpenAlex, Apple iTunes) directly from the browser with zero backend proxy or login walls."
+      },
+      "instructions": "Return normalized, source-attributed structured records with direct canonical URLs."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "origin": "https://augustfu-droid.github.io/open-agentic-web-hub/",
+  "updatedAt": "2026-11-26T13:15:00Z",
+  "peerSlots": [
+    {
+      "slot": "self-reference",
+      "name": "Kestrel Open Agentic Web Hub",
+      "manifestUrl": "https://augustfu-droid.github.io/open-agentic-web-hub/agent-manifest.json",
+      "trustLevel": "verified-origin",
+      "capabilities": ["validation", "ed25519-signing", "budget-guard", "orchestration"]
+    },
+    {
+      "slot": "token-governance-mcp",
+      "name": "TokenGuard CLI & stdio MCP Server",
+      "url": "https://augustfu-droid.github.io/tokenguard-mcp/",
+      "repository": "https://github.com/augustfu-droid/tokenguard-mcp",
+      "trustLevel": "first-party-oss",
+      "capabilities": ["token-estimation", "context-packing", "secret-redaction"]
+    },
+    {
+      "slot": "scholarly-knowledge-source",
+      "name": "OpenAlex & Crossref Public APIs",
+      "url": "https://api.openalex.org/",
+      "trustLevel": "public-official-api",
+      "capabilities": ["academic-papers", "citations", "doi-resolution"]
+    },
+    {
+      "slot": "mobile-ecosystem-source",
+      "name": "Apple iTunes Public Search API",
+      "url": "https://itunes.apple.com/",
+      "trustLevel": "public-official-api",
+      "capabilities": ["ios-app-metadata", "store-ratings"]
+    }
+  ]
+}

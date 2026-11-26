@@ -1,0 +1,59 @@
+{
+  "manifestVersion": "1.0.0",
+  "protocol": "open-agentic-web",
+  "site": {
+    "name": "Kestrel Open Agentic Web Hub",
+    "url": "https://augustfu-droid.github.io/open-agentic-web-hub/",
+    "description": "Browser-native Open Agentic Web workbench providing live specification validation, Web Crypto Ed25519 agent identity signing, token-budget governance, and CORS-native public API multi-agent orchestration.",
+    "license": "MIT",
+    "llmsTxt": "./llms.txt",
+    "links": "./links.json"
+  },
+  "front_man": {
+    "id": "kestrel-coordinator",
+    "name": "Kestrel Coordinator Agent",
+    "role": "Routes user and peer tasks across discovery, cryptographic verification, token-budget governance, and open public API agents.",
+    "networkConfig": "./networks/kestrel_hub.hocon",
+    "capabilities": [
+      "agentic-site-validation",
+      "ed25519-agent-card-signing",
+      "token-budget-governance",
+      "open-public-api-orchestration"
+    ]
+  },
+  "networks": [
+    {
+      "id": "kestrel_hub",
+      "name": "Kestrel Open Agentic Workbench Network",
+      "format": "hocon",
+      "path": "./networks/kestrel_hub.hocon",
+      "agents": [
+        "kestrel_coordinator",
+        "discovery_validator",
+        "trust_signer",
+        "budget_guardian",
+        "public_knowledge_agent"
+      ]
+    }
+  ],
+  "llm_router": {
+    "compatibleWith": "mozilla-otari",
+    "defaultMode": "browser-deterministic-zero-key",
+    "optionalOpenAiCompatibleEndpoint": true,
+    "privacyGuarantee": "Keys stay strictly in browser session memory and are never transmitted to any third-party proxy."
+  },
+  "security": {
+    "identityAlgorithm": "Ed25519",
+    "allowed_peers": [
+      "https://augustfu-droid.github.io/open-agentic-web-hub/",
+      "https://augustfu-droid.github.io/tokenguard-mcp/",
+      "https://api.openalex.org/",
+      "https://api.crossref.org/",
+      "https://itunes.apple.com/"
+    ],
+    "cors": {
+      "enabled": true,
+      "accessControlAllowOrigin": "*"
+    }
+  }
+}

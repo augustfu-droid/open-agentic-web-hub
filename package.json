@@ -1,0 +1,10 @@
+{
+  "name": "open-agentic-web-hub",
+  "version": "1.0.0",
+  "description": "Browser-native Open Agentic Web workbench: specification conformance validator, Web Crypto Ed25519 agent identity signing, token-budget governance, and public API multi-agent orchestration.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT"
+}
