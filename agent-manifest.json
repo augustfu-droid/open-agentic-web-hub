@@ -1,59 +1,83 @@
 {
-  "manifestVersion": "1.0.0",
-  "protocol": "open-agentic-web",
-  "site": {
-    "name": "Kestrel Open Agentic Web Hub",
-    "url": "https://augustfu-droid.github.io/open-agentic-web-hub/",
-    "description": "Browser-native Open Agentic Web workbench providing live specification validation, Web Crypto Ed25519 agent identity signing, token-budget governance, and CORS-native public API multi-agent orchestration.",
-    "license": "MIT",
-    "llmsTxt": "./llms.txt",
-    "links": "./links.json"
-  },
-  "front_man": {
-    "id": "kestrel-coordinator",
-    "name": "Kestrel Coordinator Agent",
-    "role": "Routes user and peer tasks across discovery, cryptographic verification, token-budget governance, and open public API agents.",
-    "networkConfig": "./networks/kestrel_hub.hocon",
-    "capabilities": [
-      "agentic-site-validation",
-      "ed25519-agent-card-signing",
-      "token-budget-governance",
-      "open-public-api-orchestration"
-    ]
-  },
+  "brand": "Kestrel Open Agentic Web Hub",
   "networks": [
     {
-      "id": "kestrel_hub",
-      "name": "Kestrel Open Agentic Workbench Network",
-      "format": "hocon",
-      "path": "./networks/kestrel_hub.hocon",
-      "agents": [
-        "kestrel_coordinator",
-        "discovery_validator",
-        "trust_signer",
-        "budget_guardian",
-        "public_knowledge_agent"
+      "name": "kestrel_hub",
+      "front_man": "kestrel_hub_assistant",
+      "hocon": "./kestrel_hub.network.json",
+      "description": "Audit Open Agentic websites for MVP Profile 0.3 conformance, run TokenGuard token/secret checks, sign browser-local Ed25519 AgentCards, and query official Crossref and Apple iTunes public APIs.",
+      "tags": [
+        "agentified-website",
+        "conformance-validator",
+        "ed25519-trust",
+        "token-governance"
+      ],
+      "sample_queries": [
+        "Audit this site's Open Agentic Web conformance and summarize each check.",
+        "Estimate token count and USD cost on gemini-2.5-pro for a 1,200-word bilingual prompt.",
+        "Search Crossref for recent papers on 'multi-agent web protocol' and list the top 3 with citation counts.",
+        "Generate and sign a fresh browser-local Ed25519 AgentCard for kestrel_hub_assistant.",
+        "Can you store my private API key on a remote server or submit my Devpost form for me?"
       ]
     }
   ],
   "llm_router": {
-    "compatibleWith": "mozilla-otari",
-    "defaultMode": "browser-deterministic-zero-key",
-    "optionalOpenAiCompatibleEndpoint": true,
-    "privacyGuarantee": "Keys stay strictly in browser session memory and are never transmitted to any third-party proxy."
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
   },
-  "security": {
-    "identityAlgorithm": "Ed25519",
-    "allowed_peers": [
-      "https://augustfu-droid.github.io/open-agentic-web-hub/",
-      "https://augustfu-droid.github.io/tokenguard-mcp/",
-      "https://api.openalex.org/",
-      "https://api.crossref.org/",
-      "https://itunes.apple.com/"
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Runs page-local actions and official CORS-enabled public APIs; shares read-only validation, token-budget and public-data actions with peer agentic sites via bridge/action-bridge.html."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "kestrel_hub",
+    "front_man": "kestrel_hub_assistant",
+    "available": false,
+    "reason": "Static GitHub Pages bundle; companion stdio MCP server is published separately as npm package tokenguard-mcp."
+  },
+  "theme": {
+    "primary": "#14b8a6"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "kestrel_hub",
+        "front_man": "kestrel_hub_assistant",
+        "aliases": [
+          "kestrel_hub",
+          "kestrel_hub_assistant"
+        ],
+        "url": "kestrel_hub"
+      }
     ],
-    "cors": {
-      "enabled": true,
-      "accessControlAllowOrigin": "*"
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
     }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_hub_state",
+      "audit_agentic_site",
+      "estimate_token_budget",
+      "search_public_knowledge",
+      "sign_agent_card"
+    ]
   }
 }

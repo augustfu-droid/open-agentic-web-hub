@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "kestrel_hub",
+  "front_man": "kestrel_hub_assistant",
+  "available": false,
+  "reason": "Static GitHub Pages bundle; companion stdio MCP server is published separately as npm package tokenguard-mcp."
+}

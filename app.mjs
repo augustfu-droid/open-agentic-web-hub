@@ -1,8 +1,9 @@
 import {
+  auditLiveSite,
   estimateTokenBudget,
   generateEd25519Keypair,
+  searchPublicKnowledge,
   signAgentCard,
-  validateAgenticSiteBundle,
   verifyAgentCard,
 } from './lib/core.mjs';
 
@@ -10,7 +11,6 @@ const defaultBaseUrl = new URL('./', window.location.href).href;
 const siteUrlInput = document.getElementById('site-url');
 siteUrlInput.value = defaultBaseUrl;
 
-// Tab switching
 document.querySelectorAll('.tab-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
@@ -28,27 +28,27 @@ function renderTopologySvg(topology) {
   }
   const coord = topology.nodes.find((n) => n.isCoordinator) || topology.nodes[0];
   const workers = topology.nodes.filter((n) => n.id !== coord.id);
-  const w = 460;
-  const h = Math.max(210, workers.length * 52 + 30);
+  const w = 470;
+  const h = Math.max(230, workers.length * 46 + 30);
 
   const lines = workers.map((_, i) => {
-    const wy = 34 + i * 50;
-    return `<line x1="175" y1="${Math.round(h / 2)}" x2="255" y2="${wy}" stroke="#5eead4" stroke-width="1.6" stroke-dasharray="4 3" />`;
+    const wy = 32 + i * 44;
+    return `<line x1="185" y1="${Math.round(h / 2)}" x2="250" y2="${wy}" stroke="#5eead4" stroke-width="1.6" stroke-dasharray="4 3" />`;
   }).join('');
 
   const workerBoxes = workers.map((node, i) => {
-    const wy = 16 + i * 50;
+    const wy = 14 + i * 44;
     return `
-      <rect x="255" y="${wy}" width="190" height="36" rx="8" fill="#121933" stroke="#818cf8" stroke-width="1.4" />
-      <text x="350" y="${wy + 22}" fill="#e9eefc" font-size="12" text-anchor="middle" font-family="ui-monospace,monospace">${node.id}</text>
+      <rect x="250" y="${wy}" width="210" height="34" rx="8" fill="#121933" stroke="#818cf8" stroke-width="1.4" />
+      <text x="355" y="${wy + 21}" fill="#e9eefc" font-size="11.5" text-anchor="middle" font-family="ui-monospace,monospace">${node.id}</text>
     `;
   }).join('');
 
   host.innerHTML = `
     <svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">
       ${lines}
-      <rect x="10" y="${Math.round(h / 2) - 22}" width="165" height="44" rx="10" fill="#16324f" stroke="#5eead4" stroke-width="2" />
-      <text x="92" y="${Math.round(h / 2) + 4}" fill="#5eead4" font-size="12.5" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">${coord.id}</text>
+      <rect x="8" y="${Math.round(h / 2) - 22}" width="177" height="44" rx="10" fill="#16324f" stroke="#5eead4" stroke-width="2" />
+      <text x="96" y="${Math.round(h / 2) + 4}" fill="#5eead4" font-size="12" font-weight="700" text-anchor="middle" font-family="ui-monospace,monospace">${coord.id}</text>
       ${workerBoxes}
     </svg>
   `;
@@ -59,37 +59,7 @@ async function runConformanceAudit() {
   document.getElementById('audit-grade').textContent = 'Auditing live endpoints...';
   document.getElementById('audit-origin').textContent = base;
 
-  async function safeFetch(rel) {
-    try {
-      const res = await fetch(new URL(rel, base).href);
-      return { ok: res.ok, cors: res.headers.get('access-control-allow-origin'), text: res.ok ? await res.text() : '' };
-    } catch {
-      return { ok: false, cors: null, text: '' };
-    }
-  }
-
-  const [mRes, lRes, llmsRes] = await Promise.all([
-    safeFetch('agent-manifest.json'),
-    safeFetch('links.json'),
-    safeFetch('llms.txt'),
-  ]);
-
-  let manifest = null;
-  let links = null;
-  try { if (mRes.ok) manifest = JSON.parse(mRes.text); } catch {}
-  try { if (lRes.ok) links = JSON.parse(lRes.text); } catch {}
-
-  const hoconPath = manifest?.front_man?.networkConfig || './networks/kestrel_hub.hocon';
-  const hRes = await safeFetch(hoconPath);
-
-  const report = validateAgenticSiteBundle({
-    manifest,
-    links,
-    hoconText: hRes.text,
-    llmsText: llmsRes.text,
-    corsHeader: mRes.cors,
-  });
-
+  const report = await auditLiveSite(base);
   document.getElementById('audit-score').textContent = `${report.score}/100`;
   document.getElementById('audit-grade').textContent = `Conformance Grade: ${report.grade}`;
   document.getElementById('audit-checks').innerHTML = report.checks.map((c) => `
@@ -103,12 +73,12 @@ async function runConformanceAudit() {
   `).join('');
 
   renderTopologySvg(report.topology);
-  document.getElementById('peer-summary').textContent = `Peer slots discovered: ${report.peerSlots.map((p) => p.name).join(', ') || 'None'}`;
+  document.getElementById('peer-summary').textContent = `Peer slots registered: ${report.peerSlots.map((p) => p.name).join(', ') || 'None'}`;
 }
 
 document.getElementById('btn-validate').addEventListener('click', runConformanceAudit);
 
-// Tab 2: Web Crypto Ed25519 Identity
+// Tab 3: Web Crypto Ed25519
 let activePublicJwk = null;
 const envTextarea = document.getElementById('oaw-envelope');
 const jwkPre = document.getElementById('public-jwk');
@@ -119,11 +89,11 @@ document.getElementById('btn-keygen').addEventListener('click', async () => {
     const { keyPair, publicJwk } = await generateEd25519Keypair();
     activePublicJwk = publicJwk;
     const card = {
-      agentId: 'kestrel-coordinator',
+      agentId: 'kestrel_hub_assistant',
       origin: defaultBaseUrl,
-      capabilities: ['discovery_validator', 'trust_signer', 'budget_guardian', 'public_knowledge_agent'],
+      capabilities: ['get_hub_state', 'audit_agentic_site', 'estimate_token_budget', 'search_public_knowledge', 'sign_agent_card'],
       issuedAt: new Date().toISOString(),
-      protocol: 'open-agentic-web/1.0',
+      protocol: 'open-agentic-web/0.3',
     };
     const envelope = await signAgentCard(card, keyPair.privateKey);
     envTextarea.value = envelope;
@@ -150,7 +120,6 @@ document.getElementById('btn-tamper').addEventListener('click', async () => {
   if (!val || !activePublicJwk) return;
   const parts = val.split('.');
   if (parts.length !== 3) return;
-  // Flip one character in payload to prove cryptographic tamper rejection
   const flipped = parts[1].slice(0, -1) + (parts[1].endsWith('A') ? 'B' : 'A');
   envTextarea.value = `${parts[0]}.${flipped}.${parts[2]}`;
   const res = await verifyAgentCard(envTextarea.value, activePublicJwk);
@@ -159,7 +128,7 @@ document.getElementById('btn-tamper').addEventListener('click', async () => {
     : `<span class="fail">TAMPER DETECTED &amp; BLOCKED — ${res.error}</span>`;
 });
 
-// Tab 3: Live Multi-Agent Orchestrator
+// Tab 4: Zero-Key Live Orchestrator
 document.getElementById('btn-run-agents').addEventListener('click', async () => {
   const q = document.getElementById('agent-query').value.trim() || 'multi-agent web protocol';
   const source = document.getElementById('agent-source').value;
@@ -175,51 +144,24 @@ document.getElementById('btn-run-agents').addEventListener('click', async () => 
     traceEl.appendChild(div);
   };
 
-  addTrace('kestrel_coordinator', `Received task "${q}" -> routing to budget_guardian &amp; public_knowledge_agent (${source}).`);
+  addTrace('kestrel_hub_assistant', `Task "${q}" -> running website_estimate_token_budget &amp; website_search_public_knowledge (${source}).`);
   const preBudget = estimateTokenBudget(q, model, 4000);
-  addTrace('budget_guardian', `Input check: ${preBudget.estimatedTokens} tokens (~$${preBudget.estimatedInputUsd}), secrets=${preBudget.secretHits.length}, safeToForward=${preBudget.safeToForward}.`);
+  addTrace('website_estimate_token_budget', `Input check: ${preBudget.estimatedTokens} tokens (~$${preBudget.estimatedInputUsd}), secrets=${preBudget.secretHits.length}, safeToForward=${preBudget.safeToForward}.`);
 
-  let records = [];
   try {
-    if (source === 'papers') {
-      addTrace('public_knowledge_agent', 'Querying official Crossref Works API directly from browser (CORS open, $0 proxy)...');
-      const res = await fetch(`https://api.crossref.org/works?query=${encodeURIComponent(q)}&rows=5`);
-      const data = await res.json();
-      records = (data?.message?.items || []).map((it) => ({
-        source: 'crossref',
-        doi: it.DOI || null,
-        title: Array.isArray(it.title) ? it.title[0] : '',
-        citations: it['is-referenced-by-count'] ?? 0,
-        year: it.issued?.['date-parts']?.[0]?.[0] ?? null,
-        url: it.URL || null,
-      }));
-    } else {
-      addTrace('public_knowledge_agent', 'Querying official Apple iTunes Search API directly from browser...');
-      const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&country=us&entity=software&limit=5`);
-      const data = await res.json();
-      records = (data?.results || []).map((a) => ({
-        source: 'itunes-official',
-        appId: String(a.trackId),
-        appName: a.trackName,
-        developer: a.artistName,
-        rating: a.averageUserRating ? Number(a.averageUserRating.toFixed(2)) : null,
-        price: a.formattedPrice,
-        url: a.trackViewUrl,
-      }));
-    }
-
-    const payloadText = JSON.stringify(records, null, 2);
+    const res = await searchPublicKnowledge(q, source, 5);
+    const payloadText = JSON.stringify(res.records || [], null, 2);
     const postBudget = estimateTokenBudget(payloadText, model, 4000);
-    addTrace('budget_guardian', `Output context pack: ${records.length} records, ${postBudget.estimatedTokens} tokens (${postBudget.utilizationPct}% of 4,000 budget), est. LLM handoff cost $${postBudget.estimatedInputUsd} on ${model}.`);
-    addTrace('kestrel_coordinator', 'Handoff complete — structured payload ready for peer agent or Mozilla Otari LLM router.');
-    outEl.textContent = JSON.stringify({ query: q, source, tokenBudget: postBudget, count: records.length, records }, null, 2);
+    addTrace('website_search_public_knowledge', `Retrieved ${res.count || 0} live records from official public API (${source}).`);
+    addTrace('website_estimate_token_budget', `Output pack: ${postBudget.estimatedTokens} tokens (${postBudget.utilizationPct}% of 4,000 budget), est. handoff cost $${postBudget.estimatedInputUsd} on ${model}.`);
+    outEl.textContent = JSON.stringify({ ...res, tokenBudget: postBudget }, null, 2);
   } catch (err) {
-    addTrace('public_knowledge_agent', `Upstream fetch note: ${err.message}`);
+    addTrace('website_search_public_knowledge', `Upstream fetch note: ${err.message}`);
     outEl.textContent = JSON.stringify({ error: err.message }, null, 2);
   }
 });
 
-// Tab 4: Spec viewer
+// Tab 5: Spec viewer
 async function loadSpec(filePath) {
   const viewer = document.getElementById('spec-viewer');
   viewer.textContent = `Loading ${filePath}...`;
@@ -235,6 +177,5 @@ document.querySelectorAll('.spec-load').forEach((btn) => {
   btn.addEventListener('click', () => loadSpec(btn.dataset.file));
 });
 
-// Auto-run initial audit & load manifest on page open
 runConformanceAudit();
 loadSpec('./agent-manifest.json');

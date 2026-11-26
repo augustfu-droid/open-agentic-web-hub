@@ -14,37 +14,39 @@ import {
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-test('hosted conformance files pass validation with 100/100 score', () => {
+test('MVP Profile 0.3 conformance artifacts pass validation with 100/100 score', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'agent-manifest.json'), 'utf8'));
   const links = JSON.parse(fs.readFileSync(path.join(ROOT, 'links.json'), 'utf8'));
-  const hoconText = fs.readFileSync(path.join(ROOT, 'networks', 'kestrel_hub.hocon'), 'utf8');
+  const networkText = fs.readFileSync(path.join(ROOT, 'kestrel_hub.network.json'), 'utf8');
   const llmsText = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8');
+  const hasWellKnown = fs.existsSync(path.join(ROOT, '.well-known', 'nsdeploy.json'));
 
   const report = validateAgenticSiteBundle({
     manifest,
     links,
-    hoconText,
+    networkText,
     llmsText,
+    hasWellKnown,
     corsHeader: '*',
   });
 
+  assert.equal(hasWellKnown, true);
   assert.equal(report.score, 100);
   assert.equal(report.grade, 'A+');
   assert.equal(report.topology.valid, true);
-  assert.equal(report.topology.nodes.length, 5);
-  assert.equal(report.topology.edges.length, 4);
-  assert.equal(report.peerSlots.length, 4);
+  assert.equal(report.topology.nodes.length, 6); // front_man + 5 website_* site actions
+  assert.equal(report.topology.edges.length, 5);
 });
 
 test('Web Crypto Ed25519 AgentCard signing verifies authentic payloads and rejects tampering', async () => {
   const { keyPair, publicJwk } = await generateEd25519Keypair();
-  const card = { agentId: 'kestrel-coordinator', origin: 'https://augustfu-droid.github.io/open-agentic-web-hub/' };
+  const card = { agentId: 'kestrel_hub_assistant', origin: 'https://augustfu-droid.github.io/open-agentic-web-hub/' };
   const envelope = await signAgentCard(card, keyPair.privateKey);
   assert.ok(envelope.startsWith('OAW1.'));
 
   const ok = await verifyAgentCard(envelope, publicJwk);
   assert.equal(ok.valid, true);
-  assert.equal(ok.payload.agentId, 'kestrel-coordinator');
+  assert.equal(ok.payload.agentId, 'kestrel_hub_assistant');
 
   const parts = envelope.split('.');
   const tampered = `${parts[0]}.${parts[1].slice(0, -1)}${parts[1].endsWith('A') ? 'B' : 'A'}.${parts[2]}`;

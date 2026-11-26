@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kestrel Open Agentic Web Hub — Discovery, Ed25519 Trust & Multi-Agent Workbench</title>
+  <title>Kestrel Open Agentic Web Hub — MVP Profile 0.3 Conformance, Ed25519 Trust &amp; Browser Runtime</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -12,34 +12,54 @@
       <div>
         <h1>Kestrel Open Agentic Web Hub</h1>
         <p class="subtitle">
-          100% browser-native Open Agentic Web workbench: validate <code>agent-manifest.json</code> / <code>links.json</code> / <code>.hocon</code> / <code>/llms.txt</code>, sign portable Ed25519 AgentCards with Web Crypto, enforce TokenGuard cost budgets, and orchestrate official public APIs.
+          100% browser-native <strong>Worldwide Agentic Web (MVP Profile 0.3)</strong> site &amp; developer workbench: official Neuro SAN browser runtime with Mozilla Otari BYOK, live conformance auditing, Web Crypto Ed25519 AgentCard signing, TokenGuard budget guardrails, and cross-origin <code>bridge/action-bridge.html</code> shared tools.
         </p>
         <div class="badge-row">
-          <span class="badge">Open Agentic Web 1.0</span>
+          <span class="badge">MVP Profile 0.3 Verified</span>
+          <span class="badge">Official Browser Runtime</span>
+          <span class="badge">Mozilla Otari BYOK</span>
           <span class="badge">Web Crypto Ed25519</span>
-          <span class="badge">Neuro SAN HOCON Graph</span>
-          <span class="badge">Mozilla Otari Compatible</span>
-          <span class="badge">MIT Open Source · $0 Backend</span>
+          <span class="badge">Cross-Origin Action Bridge</span>
         </div>
       </div>
       <div>
         <a href="./agent-manifest.json" target="_blank">agent-manifest.json</a> ·
-        <a href="./links.json" target="_blank">links.json</a> ·
-        <a href="./networks/kestrel_hub.hocon" target="_blank">.hocon</a> ·
+        <a href="./kestrel_hub.network.json" target="_blank">.network.json</a> ·
+        <a href="./.well-known/nsdeploy.json" target="_blank">.well-known</a> ·
         <a href="./llms.txt" target="_blank">llms.txt</a>
       </div>
     </header>
 
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="validate">1. Site Conformance &amp; Discovery</button>
-      <button class="tab-btn" data-tab="trust">2. Ed25519 Identity &amp; Trust</button>
-      <button class="tab-btn" data-tab="orchestrate">3. Multi-Agent Orchestrator</button>
-      <button class="tab-btn" data-tab="specs">4. Conformance Files &amp; Peers</button>
+      <button class="tab-btn active" data-tab="assistant">1. Official Agentic Chat (Otari BYOK)</button>
+      <button class="tab-btn" data-tab="validate">2. Live Conformance Audit</button>
+      <button class="tab-btn" data-tab="trust">3. Ed25519 Identity &amp; Trust</button>
+      <button class="tab-btn" data-tab="orchestrate">4. Zero-Key API Orchestrator</button>
+      <button class="tab-btn" data-tab="specs">5. MVP 0.3 Spec Files</button>
     </nav>
 
-    <section id="tab-validate" class="panel active">
-      <h2>Live Open Agentic Web Conformance Validator</h2>
-      <p class="muted">Inspect any CORS-enabled Open Agentic website (defaults to this live hub) for <code>agent-manifest.json</code>, <code>links.json</code>, HOCON multi-agent graph, and <code>/llms.txt</code>.</p>
+    <section id="tab-assistant" class="panel active">
+      <h2>Official Open Agentic Web Browser Runtime (Mozilla Otari / OpenRouter BYOK)</h2>
+      <p class="muted">
+        Runs Cognizant's reference browser runtime completely inside this tab. Expand <strong>AI model settings</strong> to paste your <strong>Mozilla Otari</strong> key (default: <code>alibaba/qwen3.8-flash</code>) or click <strong>Connect with OpenRouter</strong>. The assistant directly invokes this site's 5 <code>website_*</code> tools (<code>get_hub_state</code>, <code>audit_agentic_site</code>, <code>estimate_token_budget</code>, <code>search_public_knowledge</code>, <code>sign_agent_card</code>).
+      </p>
+      <p id="assistant-status" class="muted" role="status">Booting official MVP Profile 0.3 browser runtime...</p>
+      <div id="agent-app" class="card" style="background:#ffffff;color:#111827;margin-top:12px;">
+        <div data-ns-slot="header"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;margin:8px 0;">
+          <div data-ns-slot="agents"></div>
+          <details style="flex:1;min-width:260px;">
+            <summary style="cursor:pointer;font-weight:600;">⚙ AI model settings (Mozilla Otari / OpenRouter BYOK)</summary>
+            <div data-ns-slot="settings" style="margin-top:8px;"></div>
+          </details>
+        </div>
+        <div data-ns-slot="chat"></div>
+      </div>
+    </section>
+
+    <section id="tab-validate" class="panel">
+      <h2>Live Open Agentic Web Conformance Validator (Zero Key Required)</h2>
+      <p class="muted">Inspect any CORS-enabled Open Agentic website (defaults to this live hub) for <code>agent-manifest.json</code>, resolved <code>.network.json</code>, <code>.well-known/nsdeploy.json</code>, <code>bridge/action-bridge.html</code>, and <code>/llms.txt</code>.</p>
       <div class="row">
         <input id="site-url" type="url" placeholder="https://augustfu-droid.github.io/open-agentic-web-hub/" />
         <button id="btn-validate" class="primary">Run Live Conformance Audit</button>
@@ -57,8 +77,8 @@
           <ul id="audit-checks" class="check-list"></ul>
         </div>
         <div class="card">
-          <h3>Multi-Agent Topology Graph (HOCON)</h3>
-          <div id="topology-svg" style="min-height:220px;"></div>
+          <h3>Agent &amp; Site-Action Graph</h3>
+          <div id="topology-svg" style="min-height:240px;"></div>
           <div id="peer-summary" class="muted" style="margin-top:10px;"></div>
         </div>
       </div>
@@ -66,7 +86,7 @@
 
     <section id="tab-trust" class="panel">
       <h2>Cryptographic Agent Identity &amp; Tamper-Proof AgentCard (Web Crypto Ed25519)</h2>
-      <p class="muted">Private keys are generated locally inside your browser's Web Crypto engine and never leave the tab. Sign portable <code>OAW1.&lt;payload&gt;.&lt;sig&gt;</code> AgentCards for cross-site agent trust handoffs.</p>
+      <p class="muted">Private keys are generated locally inside your browser's Web Crypto engine and never leave the tab. Sign portable <code>OAW1.&lt;payload&gt;.&lt;sig&gt;</code> AgentCards for cross-site trust handoffs.</p>
       <div class="row">
         <button id="btn-keygen" class="primary">1. Generate Fresh Ed25519 Keypair &amp; Sign AgentCard</button>
         <button id="btn-verify" class="secondary">2. Verify Envelope</button>
@@ -79,20 +99,20 @@
           <div id="verify-status" style="margin-top:10px;font-weight:600;"></div>
         </div>
         <div class="card">
-          <h3>Public Ed25519 JWK (Safe to Publish in agent-manifest.json)</h3>
+          <h3>Public Ed25519 JWK (Safe to Publish)</h3>
           <pre id="public-jwk">Click "Generate Fresh Ed25519 Keypair" to inspect JWK...</pre>
         </div>
       </div>
     </section>
 
     <section id="tab-orchestrate" class="panel">
-      <h2>Live Multi-Agent Browser Orchestrator + TokenGuard Budget Gate</h2>
-      <p class="muted">Runs <code>kestrel_coordinator</code> -&gt; <code>budget_guardian</code> -&gt; <code>public_knowledge_agent</code> against live official CORS-enabled APIs (Crossref, OpenAlex, Apple iTunes) directly in your browser. Zero API key required; optional Mozilla Otari / OpenAI-compatible endpoint supported.</p>
+      <h2>Zero-Key Browser API Orchestrator + TokenGuard Budget Gate</h2>
+      <p class="muted">Demonstrates deterministic browser-local orchestration + TokenGuard token/USD/secret governance against live official CORS APIs (Crossref &amp; Apple iTunes) even before entering an LLM API key.</p>
       <div class="row">
         <input id="agent-query" type="text" value="multi-agent web protocol" placeholder="Research topic or iOS app keyword..." />
         <select id="agent-source">
-          <option value="papers">Scholarly Papers (Crossref + OpenAlex)</option>
-          <option value="appstore">Mobile Apps (Apple iTunes Search)</option>
+          <option value="papers">Scholarly Papers (Crossref Official API)</option>
+          <option value="appstore">Mobile Apps (Apple iTunes Official API)</option>
         </select>
         <select id="agent-model">
           <option value="gemini-2.5-pro">Budget Model: gemini-2.5-pro</option>
@@ -100,12 +120,12 @@
           <option value="gpt-5">Budget Model: gpt-5</option>
           <option value="llama-3.3-70b-otari">Budget Model: llama-3.3-70b (Otari)</option>
         </select>
-        <button id="btn-run-agents" class="primary">Execute Agent Pipeline</button>
+        <button id="btn-run-agents" class="primary">Execute Pipeline</button>
       </div>
       <div class="grid-2">
         <div class="card">
-          <h3>Agent Execution Trace &amp; Budget Guard</h3>
-          <div id="agent-trace"><p class="muted">Click "Execute Agent Pipeline" to run a live browser multi-agent handoff.</p></div>
+          <h3>Execution Trace &amp; Budget Guard</h3>
+          <div id="agent-trace"><p class="muted">Click "Execute Pipeline" to run a live browser trace.</p></div>
         </div>
         <div class="card">
           <h3>Normalized Structured Output</h3>
@@ -115,24 +135,26 @@
     </section>
 
     <section id="tab-specs" class="panel">
-      <h2>Live Hosted Conformance Artifacts</h2>
-      <p class="muted">All four Open Agentic Web files are statically served with open CORS at the root of this site.</p>
+      <h2>Live Hosted MVP Profile 0.3 Artifacts</h2>
+      <p class="muted">Generated and verified with Cognizant's official <code>build_network.mjs --check</code>.</p>
       <div class="row">
         <button class="secondary spec-load" data-file="./agent-manifest.json">agent-manifest.json</button>
-        <button class="secondary spec-load" data-file="./links.json">links.json</button>
-        <button class="secondary spec-load" data-file="./networks/kestrel_hub.hocon">networks/kestrel_hub.hocon</button>
+        <button class="secondary spec-load" data-file="./kestrel_hub.network.json">kestrel_hub.network.json</button>
+        <button class="secondary spec-load" data-file="./.well-known/nsdeploy.json">.well-known/nsdeploy.json</button>
+        <button class="secondary spec-load" data-file="./agent-mcp.json">agent-mcp.json</button>
         <button class="secondary spec-load" data-file="./llms.txt">llms.txt</button>
       </div>
       <pre id="spec-viewer">Select a file above to inspect raw machine-readable output.</pre>
     </section>
 
     <footer>
-      Built by Kestrel DevTools (MIT Open Source) for the Open Agentic Web Challenge ·
+      Built by Kestrel DevTools (MIT + Apache 2.0 reference runtime) for the Open Agentic Web Challenge ·
       <a href="https://github.com/augustfu-droid/open-agentic-web-hub" target="_blank">GitHub Source</a> ·
       <a href="https://github.com/augustfu-droid/tokenguard-mcp" target="_blank">TokenGuard MCP</a>
     </footer>
   </div>
 
   <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./site.js"></script>
 </body>
 </html>
