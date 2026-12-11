@@ -7,7 +7,7 @@
 - **Live Website URL**: `https://augustfu-droid.github.io/open-agentic-web-hub/` (verified `HTTP 200 OK`, `100/100 Grade A+`)
 - **Open-Source GitHub Repo**: `https://github.com/augustfu-droid/open-agentic-web-hub`
 - **Automated Verification**: `3/3` unit tests passing (`npm test`)
-- **Video Demo Link**: **Pending Owner YouTube Upload (Auth Blocker)** — `demo-oaw-final.mp4` rendered locally (`1280x720`, H.264 + AAC, `103.80s` / `1m 44s`, `9,999,211` bytes, burned-in English subtitles matching `demo-en.srt`) from live browser recordings of `https://augustfu-droid.github.io/open-agentic-web-hub/`. Probing `https://studio.youtube.com/` in system Chrome hit Google Sign-In (`https://accounts.google.com/v3/signin/identifier?...`) while the existing YouTube Studio browser profile remained OS-locked by an active Chrome session; stopped cleanly without bypassing.
+- **Video Demo Link**: ✅ **LIVE PUBLIC** — `https://www.youtube.com/watch?v=LzyQc7-GJpg` (published Public on `@InkStarSciAI`; `demo-oaw-final.mp4`, `1280x720`, H.264 + AAC, `103.80s` / `1m 44s`, burned-in English subtitles matching `demo-en.srt`)
   - **Upload-Ready YouTube Metadata (Zero-PII)**:
     - **File**: `demo-oaw-final.mp4`
     - **Title**: `Kestrel Open Agentic Web Hub — Browser-Native MVP Profile 0.3 Demo`
