@@ -1,7 +1,7 @@
 # Devpost Submission Kit — Open Agentic Web Challenge (`$10,000` Cash Pool)
 
 - **Hackathon Portal**: `https://cognizant-agenticweb.devpost.com/`
-- **Devpost Draft ID / Status**: Draft `1321506` — copy-paste fields & demo video ready; probing `cognizant-agenticweb.devpost.com` and draft `1321506` in system Chrome returned `HTTP 403` Cloudflare security verification (stopped cleanly without bypassing). Final review & **Submit** click reserved for project owner.
+- **Devpost Submission Status**: ✅ **OFFICIALLY SUBMITTED (`2026-12-11`)** — Submission `1321506` live at `https://devpost.com/software/kestrel-open-agentic-web-hub` (results expected ~`2027-01-19`).
 - **Deadline**: `2027-01-11`
 - **Prizes**: 1st `$5,000` cash + `$1,500` Mozilla Otari credits · 2nd `$3,000` cash · 3rd `$2,000` cash
 - **Live Website URL**: `https://augustfu-droid.github.io/open-agentic-web-hub/` (verified `HTTP 200 OK`, `100/100 Grade A+`)
